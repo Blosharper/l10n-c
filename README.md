@@ -8,22 +8,22 @@
 
 Locale file editing for people and coding agents: search, update, rename, delete,
 replace text, and check missing, nested, duplicate and unused keys. Includes a
-Vite development server translation manager with inline editing and CSV export.
+development translation manager with inline editing and CSV export.
 Extracted from Blosharper's existing translation tools.
 
 ## Packages
 
 | Package | Role |
 | --- | --- |
-| [`l10n-c`](packages/l10n-c) | Bundler-independent core, JSON config/schema, and `l10n-c` CLI |
-| [`vite-plugin-l10n-c`](packages/vite-plugin-l10n-c) | Development-only Vite adapter and translation web UI |
+| [`l10n-c`](packages/l10n-c) | Bundler-independent core, JSON config/schema, CLI and standalone editor |
+| [`vite-plugin-l10n-c`](packages/vite-plugin-l10n-c) | Mounts the editor on a Vite dev server |
 
 Requires Node 22.12 or later (bundles target Node 22). Both packages are on npm, published from CI with provenance.
 
 ## Usage
 
 ```sh
-npm install --save-dev l10n-c vite-plugin-l10n-c
+npm install --save-dev l10n-c
 npx l10n-c --help
 npx l10n-c --search start
 npx l10n-c --missing
@@ -44,6 +44,23 @@ one top-level root; cross-domain rename explicitly refuses with both domains and
 A language folder can be added by publishing/updating a new language code.
 Messages and help are English; translation data is preserved verbatim.
 
+### Translation manager
+
+From the directory containing `l10n-c.config.json`, start the editor with Node
+or Bun. Use either command with `l10n-c` installed locally.
+
+```sh
+npx l10n-c serve
+bun run l10n-c serve
+```
+
+Open `http://127.0.0.1:5173/i18n/`. The server binds to IPv4 loopback. Use
+`--port PORT` to select another port or `--port 0` to let the OS select a free
+port. The command prints the resulting URL.
+
+To use the editor on an existing Vite dev server, install
+`vite-plugin-l10n-c` as a dev dependency and add it to the Vite config.
+
 ```ts
 // vite.config.ts
 import { defineConfig } from 'vite'
@@ -51,7 +68,7 @@ import i18n from 'vite-plugin-l10n-c'
 export default defineConfig({ plugins: [i18n()] })
 ```
 
-Open `/i18n/` on the dev server. Search keys or values, filter domains/languages,
+Open `/i18n/` on the Vite dev server. In either mode, search keys or values, filter domains/languages,
 click a cell to edit, then **Publish** to save drafts. CSV exports the visible
 filtered data including drafts. Publish here saves locale files, not an npm
 package. The plugin is `apply: 'serve'`; its UI and write API do not enter builds

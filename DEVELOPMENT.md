@@ -12,9 +12,15 @@ npm run verify
 npm pack --dry-run --workspaces
 ```
 
-Build order is core then adapter, matching workspace dependency order. Tests use
-temporary copies for edits, exercise the packaged Node CLI and a real Vite server,
-and test editor interactions in a DOM environment. `scripts/verify.mjs` also packs
+Build the core first. It builds and ships the shared editor middleware and browser
+assets. The adapter imports `l10n-c/editor` and retains Vite HTML transforms and
+watcher events. On the release PR, verify that release-please's `node-workspace`
+plugin updates the adapter's dependency range to require the core release that
+exports `./editor`. Publish the core first as described in [RELEASING.md](RELEASING.md).
+
+Tests use temporary copies for edits, exercise the packaged Node CLI and a real
+Vite server, and drive the standalone editor through HTTP and a DOM environment.
+`scripts/verify.mjs` also packs
 both workspaces, checks the tar listings, installs the tarballs into a disposable
 consumer using npm's offline cache, and runs plain Node ESM/CJS, CLI and real Vite
 HTTP/editor DOM checks. This requires the Vite/happy-dom dependency versions from

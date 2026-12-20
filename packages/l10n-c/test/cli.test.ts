@@ -65,6 +65,16 @@ afterEach(async () => {
       .map((root) => fs.rm(root, { recursive: true, force: true })),
   )
 })
+it('documents serve and rejects invalid ports before listening', async () => {
+  const root = await fixture()
+  const help = await run(root, 'serve', '--help')
+  expect(help.code).toBe(0)
+  expect(help.stdout).toContain('l10n-c serve [--port PORT]')
+  expect(help.stdout).toContain('127.0.0.1')
+  const invalid = await run(root, 'serve', '--port', '65536')
+  expect(invalid.code).toBe(1)
+  expect(invalid.stderr).toContain('Port must be an integer from 0 to 65535')
+})
 it('checks/searches and preserves scanner comment, subtree, dynamic, prefix and exact-match semantics', async () => {
   const root = await fixture()
   const missing = await run(root, '--missing')
