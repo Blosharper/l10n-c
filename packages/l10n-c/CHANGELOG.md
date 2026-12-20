@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/Blosharper/l10n-c/compare/l10n-c-v0.3.0...l10n-c-v0.4.0) (2026-12-20)
+
+
+### Features
+
+* **l10n-c:** serve the translation manager without Vite ([#19](https://github.com/Blosharper/l10n-c/issues/19)) ([719e176](https://github.com/Blosharper/l10n-c/commit/719e1763f88df1a1f1dced4dc589f160ecab014b)), closes [#18](https://github.com/Blosharper/l10n-c/issues/18)
+
 ## [0.3.0](https://github.com/Blosharper/l10n-c/compare/l10n-c-v0.2.1...l10n-c-v0.3.0) (2026-11-01)
 
 
