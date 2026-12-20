@@ -30,7 +30,12 @@ try {
     if (/package\/(?:test|src|node_modules)\//m.test(listing)) throw new Error(`Unexpected development files: ${entry.name}`)
     if (!listing.includes('package/dist/index.js') || !listing.includes('package/dist/index.cjs')) throw new Error(`Missing package outputs: ${entry.name}`)
     for (const required of ['LICENSE', 'README.md']) if (!listing.includes(`package/${required}`)) throw new Error(`Missing ${required}: ${entry.name}`)
-    if (entry.name === 'vite-plugin-l10n-c' && !listing.includes('package/ui/app.js')) throw new Error('Missing editor bundle')
+    if (entry.name === 'l10n-c') {
+      const files = listing.split('\n')
+      for (const required of ['dist/editor.js', 'dist/editor.cjs', 'dist/editor.d.ts', 'ui/index.html', 'ui/app.js']) {
+        if (!files.includes(`package/${required}`)) throw new Error(`Missing editor file: ${required}`)
+      }
+    }
   }
   await fs.writeFile(path.join(output, 'tarballs.json'), JSON.stringify(packed, null, 2) + '\n')
   await fs.writeFile(path.join(temporary, 'package.json'), '{"private":true,"type":"module"}\n')

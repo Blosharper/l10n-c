@@ -12,15 +12,22 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./editor": {
+      "types": "./dist/editor.d.ts",
+      "import": "./dist/editor.js",
+      "require": "./dist/editor.cjs"
+    },
     "./schema.json": "./schema.json"
   },
   "files": [
     "dist",
     "schema.json",
-    "skills"
+    "skills",
+    "ui/index.html",
+    "ui/app.js"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && esbuild ui/app.ts --bundle --format=esm --target=es2022 --outfile=ui/app.js",
     "prepublishOnly": "npm run build"
   },
   "author": "firejune",
@@ -39,6 +46,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0"
   },

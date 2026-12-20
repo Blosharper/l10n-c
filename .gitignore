@@ -3,5 +3,5 @@ dist
 coverage
 *.tgz
 scratch/
-# Generated browser bundle; shipped by the plugin build.
-packages/vite-plugin-l10n-c/ui/app.js
+# Generated browser bundle shipped by l10n-c.
+packages/l10n-c/ui/app.js

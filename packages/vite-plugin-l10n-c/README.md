@@ -16,7 +16,8 @@ export default { plugins: [i18n({ baseLanguage: 'en' })] }
 ```
 
 Open `/i18n/` on the dev server. Inline options override
-`l10n-c.config.json` in the Vite root. The package ships its editor assets.
+`l10n-c.config.json` in the Vite root. The adapter serves the shared editor
+from its `l10n-c` dependency. For standalone use, run `npx l10n-c serve`.
 It adds no production build or preview middleware. GET `/i18n/api/locales`
 returns flattened language dictionaries; POST `/i18n/api/publish` accepts
 `{ changes: { en: { 'ui.start': 'Start' } } }`. Publish writes local files.
@@ -42,7 +43,7 @@ CSV exports the filtered rows with drafts. The fixed `/i18n/` routes also apply
 when Vite has a base path. File writes are sequential; a filesystem failure may
 leave partial writes. Keep the dev server on a trusted development machine.
 
-The tarball includes ESM/CommonJS builds, types, editor HTML/JS, README and MIT
+The tarball includes ESM/CommonJS builds, types, README and MIT
 license. See the [full documentation](https://github.com/Blosharper/l10n-c#readme)
 for compatibility options and CLI checks.
 

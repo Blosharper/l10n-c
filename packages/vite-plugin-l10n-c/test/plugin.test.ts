@@ -22,8 +22,13 @@ it('serves the packaged editor and exact API routes, writes only valid payloads,
     path.join(root, 'messages/en/ui.json'),
     '{"ui":{"start":"Start"}}',
   )
+  await fs.writeFile(
+    path.join(root, 'l10n-c.config.json'),
+    JSON.stringify({ localesDir: 'wrong', baseLanguage: 'ko', languageOrder: ['fr', 'en'] }),
+  )
   const server = await createServer({
     root,
+    base: '/demo/',
     configFile: false,
     plugins: [i18n({ localesDir: 'messages', baseLanguage: 'en' })],
     server: { port: 0, host: '127.0.0.1' },
@@ -43,15 +48,19 @@ it('serves the packaged editor and exact API routes, writes only valid payloads,
   expect((await get('/i18n/')).headers.get('content-type')).toContain(
     'text/html',
   )
-  expect(await (await get('/i18n/')).text()).toContain('/i18n/app.js')
-  expect(await (await get('/i18n/app.js')).text()).toContain(
-    '/i18n/api/publish',
+  const html = await (await get('/i18n/')).text()
+  expect(html).toContain('/i18n/app.js')
+  expect(html).toContain('/demo/@vite/client')
+  expect((await get('/demo/i18n/api/locales')).status).toBe(404)
+  expect(await (await get('/i18n/app.js')).text()).toBe(
+    await fs.readFile('packages/l10n-c/ui/app.js', 'utf8'),
   )
   expect(await (await get('/i18n/api/locales?fresh=1')).json()).toEqual({
     en: { 'ui.start': 'Start' },
   })
-  expect(await (await get('/i18n/api/config')).json()).toMatchObject({
+  expect(await (await get('/i18n/api/config')).json()).toEqual({
     baseLanguage: 'en',
+    languageOrder: ['fr', 'en'],
   })
   const suffix = await get('/i18n/api/locales-extra')
   expect(suffix.headers.get('content-type') ?? '').not.toContain(

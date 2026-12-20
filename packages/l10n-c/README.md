@@ -24,6 +24,19 @@ npx l10n-c --rename 'ui.old=ui.new'
 npx l10n-c --delete 'fr:ui.obsolete'
 ```
 
+## Standalone editor
+
+Run `npx l10n-c serve` or `bun run l10n-c serve` from the project directory.
+Open `http://127.0.0.1:5173/i18n/` to search and filter translations, edit cells,
+publish changes to local files or export filtered rows and drafts as CSV.
+The editor uses the same `l10n-c.config.json` and locale store as the CLI.
+
+The development server binds to IPv4 loopback. Use `--port PORT` to select a
+different port or `--port 0` to let the OS pick one. The command prints the
+editor URL and runs until stopped with Ctrl+C.
+
+## Locale files and configuration
+
 An agent skill ships in `skills/l10n-c/SKILL.md`. Install it via
 `npx skills add Blosharper/l10n-c`, or copy that folder into `.agents/skills/`
 or `.claude/skills/`.
@@ -72,8 +85,9 @@ in codepoint order, domain files by filename. Translation key order within each
 file is retained. This is an intentional difference from the source tool's
 runtime/filesystem order.
 
-The core imports no Vite runtime. ESM and CommonJS exports, TypeScript declarations,
-and `l10n-c/schema.json` are included. Pair with `vite-plugin-l10n-c` for the editor.
+The core has no Vite dependency. ESM and CommonJS exports, TypeScript declarations,
+`l10n-c/schema.json` and the editor assets are included. Use `vite-plugin-l10n-c`
+to mount the same editor on an existing Vite dev server.
 
 Missing keys and duplicate values are advisory (exit 0); invalid nesting, duplicate
 keys, invalid input and mutation failures exit 1. Unused checks are heuristic:

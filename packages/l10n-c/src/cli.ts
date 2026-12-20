@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 import fs from 'fs/promises'
 import path from 'path'
+import { parseArgs } from 'node:util'
 import { createLocaleStore, validateChanges, type LocaleStore } from './core'
 import { loadConfig } from './config'
+import { defaultEditorPort, serveEditor } from './serve'
 
 function getRemovedText(oldStr: string, newStr: string): string {
   let prefixLen = 0
@@ -199,6 +201,27 @@ function splitCodeAndComments(
 
 async function run() {
   const args = process.argv.slice(2)
+  if (args[0] === 'serve') {
+    const { values } = parseArgs({
+      args: args.slice(1),
+      options: {
+        port: { type: 'string' },
+        help: { type: 'boolean', short: 'h' },
+      },
+    })
+    if (values.help) {
+      console.log(`Usage: l10n-c serve [--port PORT]
+Serve the editor at /i18n/ on 127.0.0.1 (default port ${defaultEditorPort}; use 0 for an available port).
+Config: l10n-c.config.json in the current directory`)
+      return
+    }
+    const port = values.port ?? String(defaultEditorPort)
+    if (!/^\d+$/.test(port) || Number(port) > 65535)
+      throw new Error('Port must be an integer from 0 to 65535')
+    const { url } = await serveEditor(process.cwd(), Number(port))
+    console.log(`l10n-c editor: ${url}`)
+    return
+  }
   const config = await loadConfig()
   store = createLocaleStore(config)
   const compareLanguages = (a: string, b: string) =>
@@ -328,6 +351,7 @@ async function run() {
 🌸 l10n-c
 
 Usage: l10n-c [options]
+       l10n-c serve [--port PORT]
 Config: l10n-c.config.json in the current directory
 
   -h, --help                 Show help
