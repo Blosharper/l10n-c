@@ -7,7 +7,7 @@ import {
   loadConfig,
   type I18nConfig,
   type ResolvedConfig,
-} from './config'
+} from './config.ts'
 
 export function validateChanges(
   changes: unknown,

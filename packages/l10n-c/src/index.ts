@@ -1,2 +1,2 @@
-export * from './config'
-export * from './core'
+export * from './config.ts'
+export * from './core.ts'

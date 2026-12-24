@@ -2,9 +2,9 @@
 import fs from 'fs/promises'
 import path from 'path'
 import { parseArgs } from 'node:util'
-import { createLocaleStore, validateChanges, type LocaleStore } from './core'
-import { loadConfig } from './config'
-import { defaultEditorPort, serveEditor } from './serve'
+import { createLocaleStore, validateChanges, type LocaleStore } from './core.ts'
+import { loadConfig } from './config.ts'
+import { defaultEditorPort, serveEditor } from './serve.ts'
 
 function getRemovedText(oldStr: string, newStr: string): string {
   let prefixLen = 0

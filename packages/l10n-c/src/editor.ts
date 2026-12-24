@@ -2,8 +2,8 @@ import fs from 'node:fs/promises'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { assertSegment } from './config'
-import { validateChanges, type LocaleStore } from './core'
+import { assertSegment } from './config.ts'
+import { validateChanges, type LocaleStore } from './core.ts'
 
 const assetsDir =
   typeof __dirname !== 'undefined'

@@ -3,19 +3,15 @@
   "version": "0.4.0",
   "description": "Locale editing CLI and bundler-independent core",
   "type": "module",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": "./dist/index.js"
     },
     "./editor": {
       "types": "./dist/editor.d.ts",
-      "import": "./dist/editor.js",
-      "require": "./dist/editor.cjs"
+      "import": "./dist/editor.js"
     },
     "./schema.json": "./schema.json"
   },
@@ -27,7 +23,7 @@
     "ui/app.js"
   ],
   "scripts": {
-    "build": "tsup && esbuild ui/app.ts --bundle --format=esm --target=es2022 --outfile=ui/app.js",
+    "build": "rm -rf dist && tsc && esbuild ui/app.ts --bundle --format=esm --target=es2022 --outfile=ui/app.js",
     "prepublishOnly": "npm run build"
   },
   "author": "firejune",
@@ -47,8 +43,7 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "esbuild": "^0.25.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^7.1.2"
   },
   "bin": {
     "l10n-c": "./dist/cli.js"
