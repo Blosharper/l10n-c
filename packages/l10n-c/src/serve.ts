@@ -1,8 +1,8 @@
 import { once } from 'node:events'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { createI18n } from './core'
-import { createEditorMiddleware } from './editor'
+import { createI18n } from './core.ts'
+import { createEditorMiddleware } from './editor.ts'
 
 const loopback = '127.0.0.1'
 export const defaultEditorPort = 5173
