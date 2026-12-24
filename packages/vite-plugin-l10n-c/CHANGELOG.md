@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.4.0](https://github.com/Blosharper/l10n-c/compare/vite-plugin-l10n-c-v0.3.0...vite-plugin-l10n-c-v0.4.0) (2026-12-24)
+
+
+### ⚠ BREAKING CHANGES
+
+* `l10n-c` and `vite-plugin-l10n-c` no longer ship a CommonJS build. `require()` of either package needs a Node version that can require ES modules (22.12 or later); use `import` otherwise.
+
+### Features
+
+* ship ESM only and build with tsc on TypeScript 7.1 ([#22](https://github.com/Blosharper/l10n-c/issues/22)) ([d3879e6](https://github.com/Blosharper/l10n-c/commit/d3879e649e8e4270a598005039b3882b8e3891a6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * l10n-c bumped from ^0.4.0 to ^0.5.0
+
 ## [0.3.0](https://github.com/Blosharper/l10n-c/compare/vite-plugin-l10n-c-v0.2.2...vite-plugin-l10n-c-v0.3.0) (2026-12-20)
 
 
